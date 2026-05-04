@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="flex justify-center items-center min-h-[70vh]">
+    <div class="bg-white p-6 rounded-xl shadow text-center">
+
+        <h2 class="text-xl font-bold mb-4">Delete Transaction</h2>
+
+        <p class="mb-6">
+            Are you sure you want to delete 
+            <strong>{{ transaction.category }} (₹{{ transaction.amount }})</strong>?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button class="bg-red-500 text-white px-4 py-2 rounded mr-2">
+                Yes, Delete
+            </button>
+            <a href="/history/" class="bg-gray-300 px-4 py-2 rounded">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

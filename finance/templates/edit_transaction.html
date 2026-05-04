@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6 text-center">Edit Transaction</h1>
+
+<div class="flex justify-center items-center min-h-[70vh]">
+    <div class="w-full max-w-xl">
+
+        <form method="POST" class="bg-white p-6 rounded-xl shadow">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="bg-blue-500 text-white px-4 py-2 rounded w-full">
+                Update
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

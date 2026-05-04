@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Capital Flow</title>
+
+    <!-- Tailwind FIRST -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- THEN config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<!-- ✅ BODY FIX -->
+<body class="bg-gray-100 dark:bg-gray-900 text-black dark:text-white">
+
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center">
+
+        <div class="flex items-center space-x-2">
+            <img src="{% static 'images/capitalFlow.png' %}" class="h-12 w-12 object-contain">
+            <h1 class="text-xl font-bold">Capital Flow</h1>
+        </div>
+
+        <div class="flex items-center">
+
+            <a href="/" class="mr-4 {% if request.path == '/' %}font-bold text-blue-500{% endif %}">
+                Dashboard
+            </a>
+
+            <a href="/add/" class="mr-4">Add</a>
+            <a href="/history/" class="mr-4">History</a>
+            <a href="/report/" class="mr-4">Report</a>
+            <a href="/loan/" class="mr-4">Loan Calculator</a>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="ml-4 text-xl">
+                🌙
+            </button>
+
+            <a href="/logout/" class="ml-4 text-red-500">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="p-6">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('theme-toggle');
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            toggleBtn.textContent = '🌞';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                toggleBtn.textContent = '🌞';
+            } else {
+                localStorage.setItem('theme', 'light');
+                toggleBtn.textContent = '🌙';
+            }
+            if (typeof renderCharts === 'function') {
+                renderCharts();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

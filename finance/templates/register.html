@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center h-screen bg-gray-100 dark:bg-gray-900 text-black dark:text-white transition-colors duration-300">
+
+    <form method="POST"
+          class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow w-80 transition-colors duration-300">
+        {% csrf_token %}
+
+        <h2 class="text-xl font-bold mb-4 text-center">Register</h2>
+
+        <!-- Errors -->
+        {% if form.errors %}
+        <div class="bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 p-3 mb-4 rounded">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Username -->
+        <div class="mb-4">
+            <label class="block mb-1 text-gray-800 dark:text-gray-200">Username</label>
+            <input type="text" name="username"
+                   class="w-full border border-gray-300 dark:border-gray-600
+                          bg-white dark:bg-gray-700
+                          text-gray-900 dark:text-white
+                          p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-400">
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+            <label class="block mb-1 text-gray-800 dark:text-gray-200">Password</label>
+            <input type="password" name="password1"
+                   class="w-full border border-gray-300 dark:border-gray-600
+                          bg-white dark:bg-gray-700
+                          text-gray-900 dark:text-white
+                          p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-400">
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-4">
+            <label class="block mb-1 text-gray-800 dark:text-gray-200">Confirm Password</label>
+            <input type="password" name="password2"
+                   class="w-full border border-gray-300 dark:border-gray-600
+                          bg-white dark:bg-gray-700
+                          text-gray-900 dark:text-white
+                          p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-400">
+        </div>
+
+        <!-- Button -->
+        <button class="bg-green-500 text-white px-4 py-2 rounded w-full hover:bg-green-600 transition">
+            Register
+        </button>
+
+        <p class="mt-4 text-sm text-center">
+            Already have an account?
+            <a href="/login/" class="text-blue-500 hover:underline">Login</a>
+        </p>
+
+    </form>
+
+</body>
+</html>

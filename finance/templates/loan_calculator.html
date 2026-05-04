@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6 text-center">Loan Calculator</h1>
+
+<div class="flex justify-center">
+    <div class="w-full max-w-xl">
+
+        <!-- Form -->
+        <form method="POST"
+              class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow transition-colors duration-300">
+            {% csrf_token %}
+
+            <!-- Amount -->
+            <div class="mb-4">
+                <label class="block mb-1 text-gray-800 dark:text-gray-200">
+                    Loan Amount
+                </label>
+                <input type="number" name="amount"
+                       class="w-full border border-gray-300 dark:border-gray-600
+                              bg-white dark:bg-gray-700
+                              text-gray-900 dark:text-white
+                              p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <!-- Rate -->
+            <div class="mb-4">
+                <label class="block mb-1 text-gray-800 dark:text-gray-200">
+                    Interest Rate (%)
+                </label>
+                <input type="number" step="0.01" name="rate"
+                       class="w-full border border-gray-300 dark:border-gray-600
+                              bg-white dark:bg-gray-700
+                              text-gray-900 dark:text-white
+                              p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <!-- Time -->
+            <div class="mb-4">
+                <label class="block mb-1 text-gray-800 dark:text-gray-200">
+                    Time (months)
+                </label>
+                <input type="number" name="time"
+                       class="w-full border border-gray-300 dark:border-gray-600
+                              bg-white dark:bg-gray-700
+                              text-gray-900 dark:text-white
+                              p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <!-- Button -->
+            <button class="bg-blue-500 text-white px-4 py-2 rounded w-full hover:bg-blue-600 transition">
+                Calculate
+            </button>
+        </form>
+
+        <!-- Result -->
+        {% if result %}
+        <div class="mt-6 bg-white dark:bg-gray-800 p-6 rounded-xl shadow transition-colors duration-300">
+            <h2 class="text-xl font-bold mb-4 text-gray-800 dark:text-gray-200">
+                Result
+            </h2>
+
+            <p class="text-gray-800 dark:text-gray-200">
+                <strong>Monthly EMI:</strong> ₹{{ result.emi }}
+            </p>
+
+            <p class="text-gray-800 dark:text-gray-200">
+                <strong>Total Payment:</strong> ₹{{ result.total_payment }}
+            </p>
+
+            <p class="text-gray-800 dark:text-gray-200">
+                <strong>Total Interest:</strong> ₹{{ result.total_interest }}
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6 text-center">Add Transaction</h1>
+
+<div class="flex justify-center items-center min-h-[70vh]">
+    <div class="w-full max-w-xl">
+
+        {% if form.errors %}
+        <div class="bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 p-3 mb-4 rounded">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST"
+              class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow transition-colors duration-300">
+            {% csrf_token %}
+
+            <!-- Type -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1 text-gray-800 dark:text-gray-200">
+                    Type
+                </label>
+                <select name="type"
+                        class="w-full border border-gray-300 dark:border-gray-600
+                               bg-white dark:bg-gray-700
+                               text-gray-900 dark:text-white
+                               p-2 rounded
+                               focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+            <!-- Amount -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1 text-gray-800 dark:text-gray-200">
+                    Amount
+                </label>
+                <input type="number" name="amount" step="0.01"
+                       class="w-full border border-gray-300 dark:border-gray-600
+                              bg-white dark:bg-gray-700
+                              text-gray-900 dark:text-white
+                              p-2 rounded
+                              focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <!-- Category -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1 text-gray-800 dark:text-gray-200">
+                    Category
+                </label>
+                <input type="text" name="category"
+                       class="w-full border border-gray-300 dark:border-gray-600
+                              bg-white dark:bg-gray-700
+                              text-gray-900 dark:text-white
+                              p-2 rounded
+                              focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-1 text-gray-800 dark:text-gray-200">
+                    Description
+                </label>
+                <textarea name="description"
+                          class="w-full border border-gray-300 dark:border-gray-600
+                                 bg-white dark:bg-gray-700
+                                 text-gray-900 dark:text-white
+                                 p-2 rounded
+                                 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+            </div>
+
+            <!-- Button -->
+            <button class="bg-blue-500 text-white px-4 py-2 rounded w-full
+                           hover:bg-blue-600 transition">
+                Save Transaction
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

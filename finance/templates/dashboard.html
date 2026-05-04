@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-4">
+
+    <!-- Header + Filter -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Dashboard</h1>
+
+        <!-- Month Filter -->
+        <form method="GET">
+            <select name="month" onchange="this.form.submit()"
+                class="p-2 rounded border dark:bg-gray-800 dark:text-white">
+
+                <option value="">All Months</option>
+
+                {% for m, name in months %}
+                <option value="{{ m }}"
+                    {% if selected_month == m %}selected{% endif %}>
+                    {{ name }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </form>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="bg-green-500 text-white p-6 rounded-xl shadow">
+            <h2 class="text-sm opacity-80">Income</h2>
+            <p class="text-2xl font-bold">₹{{ income }}</p>
+        </div>
+
+        <div class="bg-red-500 text-white p-6 rounded-xl shadow">
+            <h2 class="text-sm opacity-80">Expense</h2>
+            <p class="text-2xl font-bold">₹{{ expense }}</p>
+        </div>
+
+        <div class="bg-blue-500 text-white p-6 rounded-xl shadow">
+            <h2 class="text-sm opacity-80">Balance</h2>
+            <p class="text-2xl font-bold">₹{{ balance }}</p>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow transition-colors duration-300">
+            <h2 class="mb-4 font-bold text-gray-800 dark:text-gray-200">
+                Income vs Expense
+            </h2>
+            <canvas id="financeChart"></canvas>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow transition-colors duration-300">
+            <h2 class="mb-4 font-bold text-gray-800 dark:text-gray-200">
+                Expense Breakdown
+            </h2>
+            <canvas id="expensePieChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- ✅ Recent Transactions -->
+    <div class="mt-10 bg-white dark:bg-gray-800 p-6 rounded-xl shadow transition-colors duration-300">
+        <h2 class="text-lg font-bold mb-4 text-gray-800 dark:text-gray-200">
+            Recent Transactions
+        </h2>
+
+        <table class="w-full text-left">
+            <thead>
+                <tr class="border-b text-gray-600 dark:text-gray-300">
+                    <th class="p-2">Type</th>
+                    <th class="p-2">Category</th>
+                    <th class="p-2">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in recent_transactions %}
+                <tr class="border-b hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <td class="p-2">
+                        {% if t.type == 'income' %}
+                            <span class="text-green-500">Income</span>
+                        {% else %}
+                            <span class="text-red-500">Expense</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-2">{{ t.category }}</td>
+                    <td class="p-2 font-semibold">₹{{ t.amount }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center p-4 text-gray-400">
+                        No transactions
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Chart Scripts -->
+<script>
+    let barChart;
+    let pieChart;
+
+    function renderCharts() {
+        const data = JSON.parse('{{ chart_data|escapejs }}');
+        const categories = JSON.parse('{{ categories|escapejs }}');
+        const amounts = JSON.parse('{{ amounts|escapejs }}');
+
+        const isDark = document.documentElement.classList.contains('dark');
+
+        const textColor = isDark ? '#e5e7eb' : '#111827';
+        const gridColor = isDark ? '#374151' : '#e5e7eb';
+
+        // Destroy old charts (important)
+        if (barChart) barChart.destroy();
+        if (pieChart) pieChart.destroy();
+
+        // Bar Chart
+        barChart = new Chart(document.getElementById('financeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Income', 'Expense'],
+                datasets: [{
+                    label: 'Amount (₹)',
+                    data: [
+                        data.income || 0,
+                        data.expense || 0
+                    ],
+                    backgroundColor: ['#22c55e', '#ef4444']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        labels: { color: textColor }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    },
+                    y: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    }
+                }
+            }
+        });
+
+        // Pie Chart
+        pieChart = new Chart(document.getElementById('expensePieChart'), {
+            type: 'pie',
+            data: {
+                labels: categories,
+                datasets: [{
+                    data: amounts,
+                    backgroundColor: [
+                        '#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6'
+                    ]
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        labels: { color: textColor }
+                    }
+                }
+            }
+        });
+    }
+
+    // Initial render
+    renderCharts();
+</script>
+
+{% endblock %}
